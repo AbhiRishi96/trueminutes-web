@@ -45,6 +45,20 @@ const FEATURES = [
       "Source references to check the conversation",
       "Copy reports and transcripts; export a PDF",
       "Optional Notion and Slack exports after configuration",
+      "Export reports and Ask conversations to Markdown or PDF",
+    ],
+  },
+  {
+    id: "speech",
+    icon: AudioLines,
+    title: "Hear the conversation take shape.",
+    body: "Live English captions keep pace while you are in the room. Afterward, TrueMinutes can recover missed speech, separate speakers, and keep your corrections useful.",
+    items: [
+      "Realtime English captions with readable turns",
+      "WhisperKit-powered local transcription",
+      "Transcript recovery from bounded saved-audio windows",
+      "Speaker labels with manual correction",
+      "Audio-backed transcript corrections and vocabulary hints",
     ],
   },
   {
@@ -81,6 +95,7 @@ const FEATURES = [
       "Connect Google account for Calendar and Drive",
       "Upcoming meetings, countdowns, and join links",
       "Encrypted Drive sync for notes, transcripts, and Ask chats",
+      "OneDrive app-folder sync with recovery-key verification",
       "Audio stays on each Mac; disconnect anytime",
     ],
   },

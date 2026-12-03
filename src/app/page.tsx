@@ -112,6 +112,12 @@ export default function HomePage() {
           <Link href="/docs#compatibility">Check compatibility →</Link>
         </small>
       </section>
+      <section className="proof-strip" aria-label="Product pillars">
+        <div><span>01</span><strong>Capture locally</strong><small>Bot-free, app-scoped audio</small></div>
+        <div><span>02</span><strong>Understand clearly</strong><small>Live captions, summaries, speakers</small></div>
+        <div><span>03</span><strong>Return with context</strong><small>Search, Ask, decisions, owners</small></div>
+        <div><span>04</span><strong>Choose what travels</strong><small>Optional encrypted sync</small></div>
+      </section>
       <Section
         className="home-editorial-section"
         eyebrow="LESS RECONSTRUCTING. MORE DOING."

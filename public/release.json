@@ -1,135 +1,118 @@
 {
   "schema": 2,
   "repository": "AbhiRishi96/TrueMinutes-releases",
-  "releaseId": 425094375,
-  "version": "0.9.02",
-  "tag": "v0.9.02",
-  "publishedAt": "2026-10-27T06:19:21Z",
-  "releaseUrl": "https://github.com/AbhiRishi96/TrueMinutes-releases/releases/tag/v0.9.02",
-  "assetId": 680663264,
-  "assetUpdatedAt": "2026-10-27T06:19:20Z",
-  "assetSize": 59918796,
-  "assetDigest": "sha256:7fe778df68f774f9959f50c527c83386c031bfab52d97cd3c5e748250fc997d2",
-  "downloadUrl": "https://github.com/AbhiRishi96/TrueMinutes-releases/releases/download/v0.9.02/TrueMinutes-0.9.02.dmg",
+  "releaseId": 466391029,
+  "version": "0.9.09",
+  "tag": "v0.9.09",
+  "publishedAt": "2026-12-02T14:01:20Z",
+  "releaseUrl": "https://github.com/AbhiRishi96/TrueMinutes-releases/releases/tag/v0.9.09",
+  "assetId": 822502472,
+  "assetUpdatedAt": "2026-12-02T14:01:19Z",
+  "assetSize": 67905836,
+  "assetDigest": "sha256:1a8c71025f4ffee9bbcbf4b701fc633d65a73bd3017fde06d868af91516cfee9",
+  "downloadUrl": "https://github.com/AbhiRishi96/TrueMinutes-releases/releases/download/v0.9.09/TrueMinutes-0.9.09.dmg",
   "changelog": [
-    "Meeting organization groups recordings using their titles and transcript content, then keeps new meetings with the matching category.",
-    "Recording status makes microphone and meeting-audio activity visible in the expanded status pill, with live source levels and transcript updates.",
-    "Meeting controls use a more consistent layout across meeting detail and list views, with smoother recording and meeting prompts.",
-    "Capture reliability retains microphone capture through transient Slack accessibility gaps and improves meeting evidence selection across browser windows.",
-    "Live transcription follows newly recognized speech and improves speaker and audio-source activity feedback."
+    "Simpler transcription settings. Choose how you want TrueMinutes to transcribe, then open advanced settings for model and engine controls.",
+    "Menu bar recording. Start an in-person recording directly from the menu bar. An upcoming calendar meeting appears up to 15 minutes before it starts. Choose Record to prepare to capture when you join, or Skip to dismiss that meeting.",
+    "Multi-display recording status. Drag the floating recording pill to another display while recording.",
+    "Clearer speaker turns. For new recordings with timed post-meeting transcription, TrueMinutes can split text as speakers change and flag overlapping speech. Voices mixed into the same track during overlap can still be difficult to attribute.",
+    "Speaker echo preview. An optional setting under Transcription → Advanced settings reduces detected speaker playback in live mic transcription while preserving the original audio. It’s off by default.",
+    "Subtitle comparison. When you import an SRT or VTT into a newly recorded meeting, the preview can show likely matches alongside the recorded text. Both sources keep their original timestamps and text.",
+    "Better cross-meeting answers. Ask searches across more relevant meetings and transcript passages for topics discussed over time, with links back to the source.",
+    "Correct meeting status. Meetings now move out of the processing state when their summaries are ready. Older meetings stuck in that state can recover when their saved transcript and summary are already complete."
   ],
   "signing": "unknown",
   "notarized": null,
   "history": [
     {
-      "version": "0.9.02",
-      "tag": "v0.9.02",
-      "publishedAt": "2026-10-27T06:19:21Z",
-      "releaseUrl": "https://github.com/AbhiRishi96/TrueMinutes-releases/releases/tag/v0.9.02",
+      "version": "0.9.09",
+      "tag": "v0.9.09",
+      "publishedAt": "2026-12-02T14:01:20Z",
+      "releaseUrl": "https://github.com/AbhiRishi96/TrueMinutes-releases/releases/tag/v0.9.09",
       "changelog": [
-        "Meeting organization groups recordings using their titles and transcript content, then keeps new meetings with the matching category.",
-        "Recording status makes microphone and meeting-audio activity visible in the expanded status pill, with live source levels and transcript updates.",
-        "Meeting controls use a more consistent layout across meeting detail and list views, with smoother recording and meeting prompts.",
-        "Capture reliability retains microphone capture through transient Slack accessibility gaps and improves meeting evidence selection across browser windows.",
-        "Live transcription follows newly recognized speech and improves speaker and audio-source activity feedback."
+        "Simpler transcription settings. Choose how you want TrueMinutes to transcribe, then open advanced settings for model and engine controls.",
+        "Menu bar recording. Start an in-person recording directly from the menu bar. An upcoming calendar meeting appears up to 15 minutes before it starts. Choose Record to prepare to capture when you join, or Skip to dismiss that meeting.",
+        "Multi-display recording status. Drag the floating recording pill to another display while recording.",
+        "Clearer speaker turns. For new recordings with timed post-meeting transcription, TrueMinutes can split text as speakers change and flag overlapping speech. Voices mixed into the same track during overlap can still be difficult to attribute.",
+        "Speaker echo preview. An optional setting under Transcription → Advanced settings reduces detected speaker playback in live mic transcription while preserving the original audio. It’s off by default.",
+        "Subtitle comparison. When you import an SRT or VTT into a newly recorded meeting, the preview can show likely matches alongside the recorded text. Both sources keep their original timestamps and text.",
+        "Better cross-meeting answers. Ask searches across more relevant meetings and transcript passages for topics discussed over time, with links back to the source.",
+        "Correct meeting status. Meetings now move out of the processing state when their summaries are ready. Older meetings stuck in that state can recover when their saved transcript and summary are already complete."
       ]
     },
     {
-      "version": "0.9.01",
-      "tag": "v0.9.01",
-      "publishedAt": "2026-10-24T20:17:56Z",
-      "releaseUrl": "https://github.com/AbhiRishi96/TrueMinutes-releases/releases/tag/v0.9.01",
+      "version": "0.9.08",
+      "tag": "v0.9.08",
+      "publishedAt": "2026-11-28T17:48:29Z",
+      "releaseUrl": "https://github.com/AbhiRishi96/TrueMinutes-releases/releases/tag/v0.9.08",
       "changelog": [
-        "Transcript recovery checks saved audio against transcript coverage and targets uncovered trailing audio, reducing unnecessary full-recording retries after a short capture gap.",
-        "Speaker separation assigns generic speaker labels using the saved microphone and meeting-audio tracks, with manual speaker correction when a label needs fixing.",
-        "Transcript corrections can be tied to matching source-track audio and retained locally; opt-in vocabulary learning supplies hints to later transcription.",
-        "Recording reliability preserves captured audio when live captions are unavailable and continues with post-recording transcription.",
-        "Speech settings add configurable final processing models and clearer transcript recovery controls."
+        "Reopens meeting libraries created by earlier development builds. The update recognizes their existing database migrations and preserves saved meetings, transcripts, folders, and Ask conversations."
       ]
     },
     {
-      "version": "0.9.0",
-      "tag": "v0.9.0",
-      "publishedAt": "2026-10-20T12:36:19Z",
-      "releaseUrl": "https://github.com/AbhiRishi96/TrueMinutes-releases/releases/tag/v0.9.0",
+      "version": "0.9.07",
+      "tag": "v0.9.07",
+      "publishedAt": "2026-11-28T10:23:21Z",
+      "releaseUrl": "https://github.com/AbhiRishi96/TrueMinutes-releases/releases/tag/v0.9.07",
       "changelog": [
-        "Live English captions for paid-product meetings: native streaming speech recognition with realtime English display, typewriter turns, and cleaner punctuation/paragraphs.",
-        "Appearance themes: Slack-inspired BrandAccent palettes in Settings, with a clearer General layout.",
-        "Recording pill waveform: editable color, height, and vertical orientation with live preview.",
-        "Meet / Edge PWA reliability: active-call detection for Chromium Meet PWAs, FloatingPill mic sync restored, and auto-quit on real hang-up without breaking transcription.",
-        "Native speech router and route manifest for streaming ASR engines (Apple streaming, Whisper, sidecars, and managed challenger routes).",
-        "EnglishCaptionController path for high-quality English realtime captions; source language remains locked except for language ID.",
-        "Live transcript typewriter rows, soft-join of micro-finals, and punctuation applied once per turn (avoids one-word “Take./A./T.” fragments).",
-        "Phrase memory from right-click transcript edits so corrections stick across the session."
+        "First-time setup offers Parakeet v3 on Apple Silicon. It improves English transcripts after recording and uses your vocabulary to help recognize names.",
+        "Track the model download from setup or Settings. If you quit during download, TrueMinutes checks and reuses completed files when you reopen it.",
+        "Removed unused interface and audio-storage code."
       ]
     },
     {
-      "version": "0.8.9",
-      "tag": "v0.8.9",
-      "publishedAt": "2026-10-06T12:22:33Z",
-      "releaseUrl": "https://github.com/AbhiRishi96/TrueMinutes-releases/releases/tag/v0.8.9",
+      "version": "0.9.06",
+      "tag": "v0.9.06",
+      "publishedAt": "2026-11-27T09:27:53Z",
+      "releaseUrl": "https://github.com/AbhiRishi96/TrueMinutes-releases/releases/tag/v0.9.06",
       "changelog": [
-        "Browser meetings retain recording through tab switches and hidden controls while the meeting host remains running without hang-up evidence.",
-        "Installed meeting web apps receive better background Accessibility detection.",
-        "Live Whisper transcription retains more quiet and accented speech, with longer default chunks and improved decode recovery.",
-        "Native titlebar and traffic lights stay visible, with green-button fullscreen toggling and Escape to exit fullscreen.",
-        "Meeting prompts and the recording pill follow fullscreen meeting Spaces and display the meeting app icon.",
-        "The recording waveform moves more smoothly and stays inside the compact pill.",
-        "Meeting audio capture prefers a built-in device clock when listening through USB, Bluetooth, or external outputs, and discovers browser/Electron audio helpers.",
-        "Transient system-audio startup failures receive bounded retries; failed starts can be retried from the menu panel."
+        "Follow the microphone state shown in Google Meet picture-in-picture.",
+        "Recover browser audio capture after stream interruptions and cancel stale restart attempts when capture stops.",
+        "An optional project workspace groups meeting evidence and linked tasks.",
+        "Updated the meeting library, Ask message formatting, calendar, and settings layouts."
       ]
     },
     {
-      "version": "0.8.8",
-      "tag": "v0.8.8",
-      "publishedAt": "2026-10-05T11:41:06Z",
-      "releaseUrl": "https://github.com/AbhiRishi96/TrueMinutes-releases/releases/tag/v0.8.8",
+      "version": "0.9.05",
+      "tag": "v0.9.05",
+      "publishedAt": "2026-11-17T09:10:37Z",
+      "releaseUrl": "https://github.com/AbhiRishi96/TrueMinutes-releases/releases/tag/v0.9.05",
       "changelog": [
-        "Join island is a 280×55 capsule with violet Transcribe, then a countdown chip, a one-line news-ticker headline, and a 5px full-width bottom bar that moves green → amber → red as the timer runs out. The teardrop drop / bounce intro is unchanged.",
-        "Live prompts keep a smooth 15s countdown; the timer chip turns amber at 10s and red at 5s. Calendar prompts show no timer and dismiss manually or one minute after the scheduled start.",
-        "Recording pill keeps the deployed compact→expanded morph; Mic uses a slash/color mute affordance with a fixed “Mic” label.",
-        "Keychain credentials load from one Data Protection vault item after the first migrate, so launch should present at most one Always Allow instead of a prompt per saved key.",
-        "Speaker-off meeting capture uses a Core Audio process tap for native Teams/Zoom and, after the usual per-meeting confirm, for browser Meet/Teams/Zoom, so remote audio is still recorded when Mac speakers are muted or off.",
-        "Menu bar panel sizes to its actions instead of collapsing to a header-only strip, so Open, export, recent meetings, Settings, and Quit stay usable.",
-        "Teams Accessibility scan no longer crashes the app when a meeting UI node is released while TrueMinutes is reading controls.",
-        "Internal signing pin follows the active TrueMinutes Internal leaf so local and CI builds verify against the same certificate."
+        "External transcripts can be imported from TXT, Markdown, SRT, VTT, DOCX, selectable-text PDF, or pasted text. Review a preview and parser warnings before importing.",
+        "Meeting mapping adds an imported transcript to an existing meeting or creates a library meeting with your chosen title and date. Multiple sources retain their speaker labels and cue/page/paragraph locations.",
+        "Source management opens retained original files and removes individual imports while preserving recorded transcripts. Ask source links reveal the relevant transcript row.",
+        "Evidence safety keeps imported subtitle times separate from recorded audio, preserves imports during audio recovery, and prevents imported corrections from being attached to unrelated audio.",
+        "Summary review preserves edited summaries and offers a separate generated draft; outdated drafts cannot replace notes after transcript changes.",
+        "Cloud sync includes imported text and provenance without uploading local source paths or original document files. Immediate import/removal changes receive distinct revisions."
       ]
     },
     {
-      "version": "0.8.7",
-      "tag": "v0.8.7",
-      "publishedAt": "2026-10-05T10:11:10Z",
-      "releaseUrl": "https://github.com/AbhiRishi96/TrueMinutes-releases/releases/tag/v0.8.7",
+      "version": "0.9.04",
+      "tag": "v0.9.04",
+      "publishedAt": "2026-11-07T20:08:15Z",
+      "releaseUrl": "https://github.com/AbhiRishi96/TrueMinutes-releases/releases/tag/v0.9.04",
       "changelog": [
-        "Join island drops from the camera as a water drop and settles into a compact 240×40 pill, with the dismiss control on the rim.",
-        "Calendar pre-join uses the same island size and motion, with a starting-soon countdown that does not hide the later live-join island.",
-        "Recording pill grows from a center hole into the vertical compact pill (including a standard mic control) and the smaller Mic/Stop card, then collapses back into that hole when capture ends.",
-        "Overlay policy keeps the island and recording pill visible over fullscreen meeting Spaces without collapsing the recording chrome."
+        "OneDrive connection uses the identity already returned by Microsoft sign-in, avoiding an unnecessary profile request that could falsely report denied app-folder access.",
+        "Switching cloud accounts joins each provider's existing vault and preserves the previous account's key. Pending changes and conflicts must be resolved before switching.",
+        "Vault recovery restores verified keys without automatically clearing cloud files. Failed switches restore the previous provider and key.",
+        "Library compatibility preserves existing libraries when updating from recent development builds.",
+        "Meeting memory adds a rebuildable local search catalogue, hybrid retrieval, structured project context, recorded commitments, and source-backed decisions across meetings.",
+        "Portable embeddings adds an isolated embedding XPC service and support for a verified locally installed EmbeddingGemma model, with Apple embedding fallback when unavailable or incomplete. Model weights are not bundled.",
+        "Answer review adds bounded evidence review, optional separately installed independent review models on supported hardware, and exact transcript quotations when stronger wording cannot be verified.",
+        "Grounding validates final citations against current transcript rows, preserves tentative wording, constrains project scope before topic ranking, and avoids claiming that an uncompleted recorded commitment is currently open."
       ]
     },
     {
-      "version": "0.8.6",
-      "tag": "v0.8.6",
-      "publishedAt": "2026-10-04T18:46:17Z",
-      "releaseUrl": "https://github.com/AbhiRishi96/TrueMinutes-releases/releases/tag/v0.8.6",
+      "version": "0.9.03",
+      "tag": "v0.9.03",
+      "publishedAt": "2026-10-29T13:11:19Z",
+      "releaseUrl": "https://github.com/AbhiRishi96/TrueMinutes-releases/releases/tag/v0.9.03",
       "changelog": [
-        "Calendar day, week, and month views with account colors, event details, upcoming countdowns, and Join controls.",
-        "Home shortcuts for open action items, recent meetings with processing status, and chats with message previews.",
-        "Optional Google Calendar connection during setup, with connection status and a Skip for now action.",
-        "Custom database row notes accessible from the Notes workspace.",
-        "Meeting review has responsive action buttons and audio controls, clearer transcript bubbles, summary previews, and source labels.",
-        "Library search covers titles, notes, and transcripts, supports Command-F, and preserves archive and folder scope as results refresh.",
-        "Notes pages and databases adapt to narrow windows, filter immediately, restore results when filters clear, and show loading and saving errors.",
-        "Summary editing preserves unsaved drafts and reports save failures without closing the editor."
-      ]
-    },
-    {
-      "version": "0.8.5",
-      "tag": "v0.8.5",
-      "publishedAt": "2026-10-04T06:33:55Z",
-      "releaseUrl": "https://github.com/AbhiRishi96/TrueMinutes-releases/releases/tag/v0.8.5",
-      "changelog": [
-        "Build 202610040630. See CHANGELOG.md for details."
+        "OneDrive sync offers encrypted meeting-library sync through your OneDrive app folder, alongside Google Drive. One provider runs at a time, with pending-change checks before switching and recovery-key verification when connecting another Mac.",
+        "Account setup offers Google, Microsoft, or a local-only start. Calendar setup separately lets you choose the same account, a different account, or skip calendar access.",
+        "Product design adds shared glass surfaces, refreshed typography, original TrueMinutes branding, and responsive setup layouts with side-by-side model cards on wide windows.",
+        "Speech setup removes the unused Apple realtime language installer and settings. The active live transcription workflow continues to use WhisperKit; existing translation routes and model revisions are retained.",
+        "Recording reliability keeps capture alive when you focus a VDI/remote desktop (Citrix, Horizon, Windows App) during Slack, Teams, Meet, Zoom, or Webex — idle/post-call leave still ends the session."
       ]
     }
   ]

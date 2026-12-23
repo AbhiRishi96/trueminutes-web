@@ -1,29 +1,93 @@
 {
   "schema": 2,
   "repository": "AbhiRishi96/TrueMinutes-releases",
-  "releaseId": 466391029,
-  "version": "0.9.09",
-  "tag": "v0.9.09",
-  "publishedAt": "2026-12-02T14:01:20Z",
-  "releaseUrl": "https://github.com/AbhiRishi96/TrueMinutes-releases/releases/tag/v0.9.09",
-  "assetId": 822502472,
-  "assetUpdatedAt": "2026-12-02T14:01:19Z",
-  "assetSize": 67905836,
-  "assetDigest": "sha256:1a8c71025f4ffee9bbcbf4b701fc633d65a73bd3017fde06d868af91516cfee9",
-  "downloadUrl": "https://github.com/AbhiRishi96/TrueMinutes-releases/releases/download/v0.9.09/TrueMinutes-0.9.09.dmg",
+  "releaseId": 494534261,
+  "version": "0.9.14",
+  "tag": "v0.9.14",
+  "publishedAt": "2026-12-23T12:21:57Z",
+  "releaseUrl": "https://github.com/AbhiRishi96/TrueMinutes-releases/releases/tag/v0.9.14",
+  "assetId": 927854535,
+  "assetUpdatedAt": "2026-12-23T12:17:09Z",
+  "assetSize": 71755739,
+  "assetDigest": "sha256:b4400aca829cf0d46ef45d293d23f905268507cc23ef01bc11c18e1550936f45",
+  "downloadUrl": "https://github.com/AbhiRishi96/TrueMinutes-releases/releases/download/v0.9.14/TrueMinutes-0.9.14.dmg",
   "changelog": [
-    "Simpler transcription settings. Choose how you want TrueMinutes to transcribe, then open advanced settings for model and engine controls.",
-    "Menu bar recording. Start an in-person recording directly from the menu bar. An upcoming calendar meeting appears up to 15 minutes before it starts. Choose Record to prepare to capture when you join, or Skip to dismiss that meeting.",
-    "Multi-display recording status. Drag the floating recording pill to another display while recording.",
-    "Clearer speaker turns. For new recordings with timed post-meeting transcription, TrueMinutes can split text as speakers change and flag overlapping speech. Voices mixed into the same track during overlap can still be difficult to attribute.",
-    "Speaker echo preview. An optional setting under Transcription → Advanced settings reduces detected speaker playback in live mic transcription while preserving the original audio. It’s off by default.",
-    "Subtitle comparison. When you import an SRT or VTT into a newly recorded meeting, the preview can show likely matches alongside the recorded text. Both sources keep their original timestamps and text.",
-    "Better cross-meeting answers. Ask searches across more relevant meetings and transcript passages for topics discussed over time, with links back to the source.",
-    "Correct meeting status. Meetings now move out of the processing state when their summaries are ready. Older meetings stuck in that state can recover when their saved transcript and summary are already complete."
+    "Group meetings by date, project or series. Collapse a group to focus on the next one, or click a project name to open it.",
+    "Use With transcript to find recordings you can read. Needs attention shows recording, transcription and summary errors.",
+    "A matching calendar event or meeting room can supply the saved transcript name. Recurring meetings show the date and time separately in the library. Reconnecting a calendar also checks older recordings.",
+    "For unnamed calls, review a suggested title from the calendar or transcript and choose Use as title. Your edits take priority.",
+    "Google Meet, Microsoft Teams, Zoom, Slack, Webex and Discord now have built-in logos. Renaming a meeting keeps its logo. Click the icon in the transcript header to correct it on this Mac. Choose Automatic to undo the correction.",
+    "Browse Projects to find related series and one-off discussions. The sidebar groups matching project names across calendar accounts and nests subprojects. Other meetings shows calls outside a series.",
+    "Assign or drag a recurring meeting to a project or series to include past and future calls. Turn off Apply to the whole series in Organize meeting to move just one recording.",
+    "Find ungrouped recordings in Unassigned. If a recurring invite is missing, open Organize meeting → Series on an unnamed call to review similar times. Rejoining one invitation no longer creates a recurring series by itself.",
+    "With Memory enabled, Trace History checks the same series first and then the same project. Meetings assigned to different projects stay separate even when they share a recurring invite.",
+    "See matching transcript excerpts while Ask prepares an answer. Open a source to check a quote, search for an exact phrase in quotation marks or ask what changed since an earlier discussion.",
+    "Future meetings only excludes existing sources. Resuming with that setting keeps previously processed sources and skips material added while Memory was off.",
+    "Switching browser tabs during a call no longer ends the recording or prompts you to record it again. The live transcript shows a single notice when another tab is playing audio.",
+    "The local inference helper can go idle after it finishes work.",
+    "This update upgrades the local meeting library. Back up your library before updating if you may need to return to an older version.",
+    "Signed with TrueMinutes Internal and distributed without Apple notarization. macOS may show a Gatekeeper warning or ask for Keychain access after the update."
   ],
   "signing": "unknown",
   "notarized": null,
   "history": [
+    {
+      "version": "0.9.14",
+      "tag": "v0.9.14",
+      "publishedAt": "2026-12-23T12:21:57Z",
+      "releaseUrl": "https://github.com/AbhiRishi96/TrueMinutes-releases/releases/tag/v0.9.14",
+      "changelog": [
+        "Group meetings by date, project or series. Collapse a group to focus on the next one, or click a project name to open it.",
+        "Use With transcript to find recordings you can read. Needs attention shows recording, transcription and summary errors.",
+        "A matching calendar event or meeting room can supply the saved transcript name. Recurring meetings show the date and time separately in the library. Reconnecting a calendar also checks older recordings.",
+        "For unnamed calls, review a suggested title from the calendar or transcript and choose Use as title. Your edits take priority.",
+        "Google Meet, Microsoft Teams, Zoom, Slack, Webex and Discord now have built-in logos. Renaming a meeting keeps its logo. Click the icon in the transcript header to correct it on this Mac. Choose Automatic to undo the correction.",
+        "Browse Projects to find related series and one-off discussions. The sidebar groups matching project names across calendar accounts and nests subprojects. Other meetings shows calls outside a series.",
+        "Assign or drag a recurring meeting to a project or series to include past and future calls. Turn off Apply to the whole series in Organize meeting to move just one recording.",
+        "Find ungrouped recordings in Unassigned. If a recurring invite is missing, open Organize meeting → Series on an unnamed call to review similar times. Rejoining one invitation no longer creates a recurring series by itself."
+      ]
+    },
+    {
+      "version": "0.9.12",
+      "tag": "v0.9.12",
+      "publishedAt": "2026-12-20T15:03:10Z",
+      "releaseUrl": "https://github.com/AbhiRishi96/TrueMinutes-releases/releases/tag/v0.9.12",
+      "changelog": [
+        "Turn on TrueMinutes Memory (Context Graph) in Settings → Integrations. Choose existing and future meetings or start with future meetings only. You can include recordings, imported transcripts and personal notes separately.",
+        "Open Trace History from a decision, action item, question or note. Follow the discussion across meetings and jump to the original transcript, import or personal note.",
+        "Ask what changed, why a decision was made or which commitments are still open. Choose a project or meetings to narrow the answers. Check the linked sources when a result matters.",
+        "Review possible reversals, dependencies and completions before they change the history. Your reviews survive a rebuild.",
+        "Open a briefing from the calendar before a meeting. Home shows follow-ups and connections that need review.",
+        "Memory is off by default. It processes saved transcripts on this Mac and yields to recording, transcription and Ask. It uses lightweight extraction when no compact model is available. You can pause, resume, rebuild or delete the graph in Settings.",
+        "If encrypted sync is enabled, events, supporting quotes, connections and reviews sync across devices. Deleting graph data also syncs those deletions. Large deletions can pause sync for review. Your meetings and transcripts are preserved.",
+        "This build uses the TrueMinutes Internal signing identity and has no Apple notarization. macOS may show a Gatekeeper warning or ask for Keychain access after updating."
+      ]
+    },
+    {
+      "version": "0.9.11",
+      "tag": "v0.9.11",
+      "publishedAt": "2026-12-18T06:26:34Z",
+      "releaseUrl": "https://github.com/AbhiRishi96/TrueMinutes-releases/releases/tag/v0.9.11",
+      "changelog": [
+        "Fixed a loop that could cause TrueMinutes and the macOS authentication service (coreauthd) to use excessive CPU while checking saved credentials.",
+        "TrueMinutes now waits five seconds before retrying a missing or unavailable credential during routine settings checks. Saving a credential or granting access refreshes the result immediately."
+      ]
+    },
+    {
+      "version": "0.9.10",
+      "tag": "v0.9.10",
+      "publishedAt": "2026-12-16T07:05:46Z",
+      "releaseUrl": "https://github.com/AbhiRishi96/TrueMinutes-releases/releases/tag/v0.9.10",
+      "changelog": [
+        "Save a corrected spelling to your Personal Dictionary and reuse it in future transcripts. Review, disable or remove saved spellings in Settings.",
+        "Edit a speaker for one line or a whole group, and review the affected lines before merging. Experimental local voice profiles can suggest names when enabled. Save a profile only with permission.",
+        "Protect transcript edits when background processing finishes.",
+        "Expand Home lists to see more work. Open a suggested question as an editable draft scoped to the meeting.",
+        "Read conversation history, meeting titles and timestamps more easily in light mode. Recording and transcription indicators stay visible as they animate.",
+        "Start locally without an account and set up sync later.",
+        "This build uses the TrueMinutes Internal signing identity and is not Apple-notarized. macOS may show a Gatekeeper warning or request Keychain authorization."
+      ]
+    },
     {
       "version": "0.9.09",
       "tag": "v0.9.09",
@@ -47,72 +111,6 @@
       "releaseUrl": "https://github.com/AbhiRishi96/TrueMinutes-releases/releases/tag/v0.9.08",
       "changelog": [
         "Reopens meeting libraries created by earlier development builds. The update recognizes their existing database migrations and preserves saved meetings, transcripts, folders, and Ask conversations."
-      ]
-    },
-    {
-      "version": "0.9.07",
-      "tag": "v0.9.07",
-      "publishedAt": "2026-11-28T10:23:21Z",
-      "releaseUrl": "https://github.com/AbhiRishi96/TrueMinutes-releases/releases/tag/v0.9.07",
-      "changelog": [
-        "First-time setup offers Parakeet v3 on Apple Silicon. It improves English transcripts after recording and uses your vocabulary to help recognize names.",
-        "Track the model download from setup or Settings. If you quit during download, TrueMinutes checks and reuses completed files when you reopen it.",
-        "Removed unused interface and audio-storage code."
-      ]
-    },
-    {
-      "version": "0.9.06",
-      "tag": "v0.9.06",
-      "publishedAt": "2026-11-27T09:27:53Z",
-      "releaseUrl": "https://github.com/AbhiRishi96/TrueMinutes-releases/releases/tag/v0.9.06",
-      "changelog": [
-        "Follow the microphone state shown in Google Meet picture-in-picture.",
-        "Recover browser audio capture after stream interruptions and cancel stale restart attempts when capture stops.",
-        "An optional project workspace groups meeting evidence and linked tasks.",
-        "Updated the meeting library, Ask message formatting, calendar, and settings layouts."
-      ]
-    },
-    {
-      "version": "0.9.05",
-      "tag": "v0.9.05",
-      "publishedAt": "2026-11-17T09:10:37Z",
-      "releaseUrl": "https://github.com/AbhiRishi96/TrueMinutes-releases/releases/tag/v0.9.05",
-      "changelog": [
-        "External transcripts can be imported from TXT, Markdown, SRT, VTT, DOCX, selectable-text PDF, or pasted text. Review a preview and parser warnings before importing.",
-        "Meeting mapping adds an imported transcript to an existing meeting or creates a library meeting with your chosen title and date. Multiple sources retain their speaker labels and cue/page/paragraph locations.",
-        "Source management opens retained original files and removes individual imports while preserving recorded transcripts. Ask source links reveal the relevant transcript row.",
-        "Evidence safety keeps imported subtitle times separate from recorded audio, preserves imports during audio recovery, and prevents imported corrections from being attached to unrelated audio.",
-        "Summary review preserves edited summaries and offers a separate generated draft; outdated drafts cannot replace notes after transcript changes.",
-        "Cloud sync includes imported text and provenance without uploading local source paths or original document files. Immediate import/removal changes receive distinct revisions."
-      ]
-    },
-    {
-      "version": "0.9.04",
-      "tag": "v0.9.04",
-      "publishedAt": "2026-11-07T20:08:15Z",
-      "releaseUrl": "https://github.com/AbhiRishi96/TrueMinutes-releases/releases/tag/v0.9.04",
-      "changelog": [
-        "OneDrive connection uses the identity already returned by Microsoft sign-in, avoiding an unnecessary profile request that could falsely report denied app-folder access.",
-        "Switching cloud accounts joins each provider's existing vault and preserves the previous account's key. Pending changes and conflicts must be resolved before switching.",
-        "Vault recovery restores verified keys without automatically clearing cloud files. Failed switches restore the previous provider and key.",
-        "Library compatibility preserves existing libraries when updating from recent development builds.",
-        "Meeting memory adds a rebuildable local search catalogue, hybrid retrieval, structured project context, recorded commitments, and source-backed decisions across meetings.",
-        "Portable embeddings adds an isolated embedding XPC service and support for a verified locally installed EmbeddingGemma model, with Apple embedding fallback when unavailable or incomplete. Model weights are not bundled.",
-        "Answer review adds bounded evidence review, optional separately installed independent review models on supported hardware, and exact transcript quotations when stronger wording cannot be verified.",
-        "Grounding validates final citations against current transcript rows, preserves tentative wording, constrains project scope before topic ranking, and avoids claiming that an uncompleted recorded commitment is currently open."
-      ]
-    },
-    {
-      "version": "0.9.03",
-      "tag": "v0.9.03",
-      "publishedAt": "2026-10-29T13:11:19Z",
-      "releaseUrl": "https://github.com/AbhiRishi96/TrueMinutes-releases/releases/tag/v0.9.03",
-      "changelog": [
-        "OneDrive sync offers encrypted meeting-library sync through your OneDrive app folder, alongside Google Drive. One provider runs at a time, with pending-change checks before switching and recovery-key verification when connecting another Mac.",
-        "Account setup offers Google, Microsoft, or a local-only start. Calendar setup separately lets you choose the same account, a different account, or skip calendar access.",
-        "Product design adds shared glass surfaces, refreshed typography, original TrueMinutes branding, and responsive setup layouts with side-by-side model cards on wide windows.",
-        "Speech setup removes the unused Apple realtime language installer and settings. The active live transcription workflow continues to use WhisperKit; existing translation routes and model revisions are retained.",
-        "Recording reliability keeps capture alive when you focus a VDI/remote desktop (Citrix, Horizon, Windows App) during Slack, Teams, Meet, Zoom, or Webex — idle/post-call leave still ends the session."
       ]
     }
   ]

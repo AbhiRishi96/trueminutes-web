@@ -4,7 +4,7 @@ import Image from "next/image";
 import { ArrowDownToLine, ArrowRight, Check, Monitor } from "lucide-react";
 import { Changelog } from "@/components/Changelog";
 import { PageHero } from "@/components/Section";
-import { SITE, INSTALL } from "@/lib/site";
+import { SITE, INSTALL, isPreview, LIBRARY_UPDATE, upgradeCaution } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Download for Mac",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 const STEPS = [
   {
     title: "Install the app",
-    body: "Open the DMG and drag TrueMinutes into Applications. Open it from Applications, then review the first-launch note below.",
+    body: "Review the first-launch note, open the DMG, and drag TrueMinutes into Applications. Launch it from there.",
   },
   {
     title: "Prepare your Mac",
@@ -22,16 +22,16 @@ const STEPS = [
   },
   {
     title: "Capture your first meeting",
-    body: "Let participants know you are recording. Join a supported call, choose Start when prompted, then review the notes after processing finishes.",
+    body: "Let participants know you’re recording. Join a supported call and choose Transcribe, or start an in-person recording from the menu bar.",
   },
 ];
 export default function DownloadPage() {
   return (
     <>
       <PageHero
-        eyebrow="YOUR MEETING MEMORY STARTS HERE"
-        title="Make room for the conversation."
-        description="Get TrueMinutes for your Mac. Free to download, local-first, and without a bot in the call."
+        eyebrow="Download"
+        title={<>TrueMinutes <em>for Mac.</em></>}
+        description="Free to download. Start locally without an account, then connect a calendar or set up sync whenever you’re ready."
       />
       <div className="mx-auto grid max-w-4xl gap-8 px-5 pb-16 md:grid-cols-[1.05fr_1fr]">
         <div className="install-card">
@@ -42,37 +42,30 @@ export default function DownloadPage() {
             alt="TrueMinutes app icon"
             className="mb-6 rounded-2xl"
           />
-          <h2 className="text-2xl font-semibold tracking-tight">
-            TrueMinutes for Mac
-          </h2>
+          <h2 className="text-2xl font-semibold tracking-tight">TrueMinutes</h2>
           <p className="mt-2 text-sm text-muted">
-            Version {SITE.version} · Free download
+            Version {SITE.version} · {(SITE.release.assetSize / 1_000_000).toFixed(1)} MB
           </p>
           <a
             href={SITE.dmg}
-            className="mt-7 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#0071e3] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#0077ed]"
+            className="button button-primary mt-7 w-full"
           >
             <ArrowDownToLine size={17} />
             Download v{SITE.version} (.dmg)
           </a>
-          <p className="mt-3 text-xs leading-relaxed text-muted">
-            Official download hosted on GitHub Releases.
-          </p>
+          <a className="mt-4 inline-block text-sm text-muted underline underline-offset-4" href="#install-note">
+            {INSTALL.link}
+          </a>
           <div className="mt-7 border-t border-border pt-5">
-            <a
-              href={SITE.releases}
-              className="text-link"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Check the latest release <ArrowRight size={14} />
+            <a href="#changelog" className="text-link">
+              What’s new <ArrowRight size={14} />
             </a>
             <br />
             <a
               href={`${SITE.releasesRepo}/releases`}
               className="mt-3 inline-block text-xs text-muted underline-offset-4 hover:underline"
             >
-              All versions & release notes
+              All versions on GitHub Releases
             </a>
           </div>
         </div>
@@ -109,12 +102,13 @@ export default function DownloadPage() {
               Read this release’s notes.
             </a>
           </p>
+          {upgradeCaution && <p className="mt-3">{upgradeCaution}</p>}
         </aside>
       </div>
       <section className="mx-auto max-w-4xl px-5 py-16">
         <p className="eyebrow">FROM DOWNLOAD TO FIRST CALL</p>
         <h2 className="mt-3 text-3xl font-medium tracking-tight">
-          Three steps. A better meeting routine.
+          Set up your first recording
         </h2>
         <ol className="mt-10 grid gap-8 md:grid-cols-3">
           {STEPS.map((step, i) => (
@@ -145,10 +139,13 @@ export default function DownloadPage() {
           Version history
         </h2>
         <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted">
-          The latest app version syncs automatically from the official GitHub
-          release. Recent changelogs stay here so you can scan what changed
-          without leaving the site.
+          Open a version to read its highlights. The full release notes include installation guidance and known limitations.
         </p>
+        <Link href="/tour#series" className="text-link mt-4">
+          {isPreview(LIBRARY_UPDATE)
+            ? `Preview Series and Projects in v${LIBRARY_UPDATE}`
+            : "Try Series and Projects in the tour"} <ArrowRight size={14} />
+        </Link>
         <Changelog className="mt-10" />
         <p className="mt-8 text-xs text-dim">
           Older releases remain on{" "}
@@ -160,7 +157,7 @@ export default function DownloadPage() {
           >
             GitHub Releases
           </a>
-          . This page keeps the latest plus a short recent history.
+          .
         </p>
       </section>
     </>

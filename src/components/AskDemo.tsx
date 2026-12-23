@@ -1,158 +1,91 @@
 "use client";
 
 import { useState } from "react";
-import {
-  ArrowDownToLine,
-  ArrowUpRight,
-  Check,
-  LockKeyhole,
-  MessageSquare,
-  Sparkles,
-} from "lucide-react";
-import { MOCK_SUMMARY } from "@/lib/mock-data";
+import { ArrowDownToLine, ArrowRight, ArrowUpRight, MessageCircle, Sparkles } from "lucide-react";
+import { MEETINGS, QUESTIONS, type Excerpt, type Meeting } from "@/lib/mock-data";
+import { Quote } from "./MeetingVisuals";
 
-const SCOPES = [
-  "All meetings",
-  "Last 30 days",
-  "Product & design",
-  "One meeting",
-] as const;
-
-const PROMPTS = [
-  {
-    label: "Find the owners",
-    q: "Who owns the Friday launch checklist?",
-    a: "Alex will finalize the onboarding empty states. Jordan will review the pipeline deck, and Sam will confirm the partner agenda.",
-    file: "owners",
-    cites: ["04:12", "11:40", "28:05"],
-    artifact: "Action plan · 3 owners assigned",
-  },
-  {
-    label: "Recall a decision",
-    q: "What did we decide about pricing?",
-    a: "The team moved the pricing experiment to the next sprint. The pipeline review takes priority for this launch.",
-    file: "decision",
-    cites: ["11:40"],
-    artifact: "Decision log · pricing deferred",
-  },
-  {
-    label: "Prepare a follow-up",
-    q: "What is Sam following up on?",
-    a: "Sam will send the partner briefing agenda tonight, including the three open questions.",
-    file: "follow-up",
-    cites: ["28:05"],
-    artifact: "Follow-up draft · partner agenda",
-  },
-];
-
-export function AskDemo({ className = "" }: { className?: string }) {
+export function AskDemo({ openSource }: {
+  openSource?: (meeting: Meeting, source: Excerpt) => void;
+}) {
   const [active, setActive] = useState(0);
-  const [scope, setScope] = useState(0);
-  const [source, setSource] = useState<string | null>(null);
-  const [exported, setExported] = useState(false);
-  const item = PROMPTS[active];
+  const [selected, setSelected] = useState(0);
+  const [scope, setScope] = useState("");
+  const item = QUESTIONS[active];
+  const sources = item.sources.filter(({ meeting }) => !scope || meeting.title === scope);
+  const citation = sources[selected];
+  // A single meeting must never inherit an answer that depends on other calls.
+  const answer = sources.length === item.sources.length ? item.answer : sources[0]?.scopedAnswer;
+  const download = scope && answer
+    ? `data:text/markdown;charset=utf-8,${encodeURIComponent([
+        `# TrueMinutes — fictional example: ${scope}`,
+        `## ${item.question}`,
+        answer,
+        ...sources.map(({ source }) => `> ${source.speaker} (${source.time}): ${source.text}`),
+      ].join("\n\n"))}`
+    : `/examples/${item.file}.md`;
+
+  function chooseScope(title: string) {
+    setScope(title);
+    setSelected(0);
+  }
+
   return (
-    <div className={`ask-demo ${className}`}>
-      <div className="ask-demo-prompts">
-        <p className="eyebrow">TRY A SAMPLE QUESTION</p>
-        {PROMPTS.map((p, i) => (
+    <div className="ask-example">
+      <div className="example-prompts" role="group" aria-label="Try a sample question">
+        {QUESTIONS.map(({ question }, index) => (
           <button
-            key={p.q}
-            aria-pressed={i === active}
-            onClick={() => {
-              setActive(i);
-              setSource(null);
-              setExported(false);
-            }}
+            type="button"
+            key={question}
+            aria-pressed={index === active}
+            onClick={() => { setActive(index); setSelected(0); }}
           >
-            <span>
-              <small>{p.label}</small>
-              {p.q}
-            </span>
-            <ArrowUpRight size={17} />
+            <MessageCircle size={15} />
+            {question}
           </button>
         ))}
-        <p className="demo-disclaimer">
-          Prewritten examples with fictional data. No live AI or microphone
-          access.
-        </p>
       </div>
-      <div className="ask-demo-answer">
-        <div className="ask-demo-header">
-          <span>
-            <MessageSquare size={16} /> Ask TrueMinutes
-          </span>
-          <span className="preview-badge">
-            <LockKeyhole size={11} /> Local example
-          </span>
-        </div>
-        <div
-          className="ask-demo-scopes"
-          role="tablist"
-          aria-label="Example Ask scope"
-        >
-          {SCOPES.map((label, i) => (
-            <button
-              key={label}
-              type="button"
-              role="tab"
-              aria-selected={scope === i}
-              onClick={() => setScope(i)}
-            >
-              {label}
+      <div className="example-answer scene-change" key={active}>
+        <label className="example-heading">
+          <Sparkles size={16} /> Search in
+          <select value={scope} onChange={(event) => chooseScope(event.target.value)}>
+            <option value="">All {MEETINGS.length} meetings</option>
+            {MEETINGS.map(({ title }) => <option key={title}>{title}</option>)}
+          </select>
+        </label>
+        <p aria-live="polite">{answer ?? `This question isn’t answered in ${scope}.`}</p>
+        {answer && citation ? (
+          <>
+            <div className="example-citations" role="group" aria-label="Show an excerpt">
+              {sources.map(({ source, meeting }, index) => (
+                <button
+                  key={`${meeting.title}-${source.time}`}
+                  aria-pressed={index === selected}
+                  onClick={() => setSelected(index)}
+                >
+                  {meeting.title} · {source.time}
+                </button>
+              ))}
+            </div>
+            <div aria-live="polite"><Quote source={citation.source} /></div>
+            <div className="example-links">
+              {openSource && (
+                <button onClick={() => openSource(citation.meeting, citation.source)}>
+                  Open transcript <ArrowUpRight size={14} />
+                </button>
+              )}
+              <a href={download} download={`trueminutes-${item.file}.md`}>
+                <ArrowDownToLine size={14} /> Export example
+              </a>
+            </div>
+          </>
+        ) : (
+          <div className="example-links">
+            <button onClick={() => chooseScope("")}>
+              Search all meetings <ArrowRight size={14} />
             </button>
-          ))}
-        </div>
-        <div className="ask-demo-conversation" aria-live="polite">
-          <p className="ask-scope-note">
-            Scope · {SCOPES[scope]} · composing from your meeting library
-          </p>
-          <p className="ask-question">{item.q}</p>
-          <span className="ask-avatar">
-            <Sparkles size={18} />
-          </span>
-          <p className="ask-answer">{item.a}</p>
-          <p className="ask-artifact">{item.artifact}</p>
-          <p className="ask-source-label">
-            SOURCES · CHECK THE CONTEXT · PRODUCT SYNC — DESIGN REVIEW
-          </p>
-          <div className="ask-citations">
-            {item.cites.map((c) => (
-              <button
-                className="citation"
-                key={c}
-                aria-pressed={source === c}
-                aria-label={`Show example transcript at ${c}`}
-                onClick={() => setSource(source === c ? null : c)}
-              >
-                {c}
-                <ArrowUpRight size={11} />
-              </button>
-            ))}
           </div>
-          {source && (
-            <blockquote className="ask-transcript">
-              <strong>
-                {MOCK_SUMMARY.transcript.find((t) => t.t === source)?.speaker} ·{" "}
-                {source}
-              </strong>
-              <p>
-                “{MOCK_SUMMARY.transcript.find((t) => t.t === source)?.text}”
-              </p>
-            </blockquote>
-          )}
-        </div>
-        <div className="ask-demo-bottom">
-          <span>Private answers with sources you can open.</span>
-          <a
-            href={`/examples/${item.file}.md`}
-            download={`trueminutes-example-${item.file}.md`}
-            onClick={() => setExported(true)}
-          >
-            {exported ? <Check size={14} /> : <ArrowDownToLine size={14} />}{" "}
-            {exported ? "Download requested" : "Export example"}
-          </a>
-        </div>
+        )}
       </div>
     </div>
   );

@@ -1,142 +1,155 @@
 "use client";
 
-import { useId, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, Check } from "lucide-react";
-import { AskDemo } from "@/components/AskDemo";
-import { DownloadButton } from "@/components/DownloadButton";
-import { GoogleSyncDemo } from "@/components/GoogleSyncDemo";
-import { MeetingChromeDemo } from "@/components/MeetingChromeDemo";
-import { ProductPreview, type PreviewView } from "@/components/ProductPreview";
-import { FEATURE_CATALOG } from "@/lib/mock-data";
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronDown, MousePointerClick } from "lucide-react";
+import { FEATURES, previewLabel, STAGES, type FeatureId } from "@/lib/features";
+import { DownloadButton } from "./DownloadButton";
+import { MeetingChromeDemo } from "./MeetingChromeDemo";
+import { ProductPreview } from "./ProductPreview";
+import { Tabs } from "./Tabs";
+import { BrowserDemo, InPersonDemo } from "./tour/CaptureExamples";
+import { CorrectionDemo, ImportDemo, LanguageDemo, ShareDemo } from "./tour/ReviewExamples";
+import { GroupDemo, IdentityDemo, WorkspaceDemo } from "./tour/LibraryExamples";
+import { SeriesDemo } from "./tour/SeriesDemo";
+import { ConnectionDemo, EvidenceDemo, ProjectDemo, SourcesDemo } from "./tour/MemoryExamples";
+import { AppearanceDemo, ProcessingDemo, RetentionDemo, SetupDemo, SyncExample } from "./tour/MacExamples";
 
-const DEMOS: Record<
-  (typeof FEATURE_CATALOG)[number]["id"],
-  { preview?: PreviewView; overlay?: boolean; ask?: boolean; sync?: boolean }
-> = {
-  detect: { overlay: true },
-  capture: { overlay: true },
-  library: { preview: "meetings" },
-  detail: { preview: "summary" },
-  ask: { ask: true },
-  "notes-cal": { preview: "calendar" },
-  sync: { sync: true },
-  export: { preview: "summary" },
-  ai: { preview: "settings" },
-  privacy: { preview: "settings" },
-};
+// Adding a chapter to the guide requires a matching interactive example.
+const demos = {
+  capture: MeetingChromeDemo,
+  browser: BrowserDemo,
+  room: InPersonDemo,
+  home: () => <ProductPreview view="home" />,
+  calendar: () => <ProductPreview view="calendar" />,
+  languages: LanguageDemo,
+  speech: () => <ProductPreview view="transcript" />,
+  corrections: CorrectionDemo,
+  imports: ImportDemo,
+  notes: () => <ProductPreview view="actions" />,
+  sharing: ShareDemo,
+  library: () => <ProductPreview view="meetings" />,
+  groups: GroupDemo,
+  identity: IdentityDemo,
+  series: SeriesDemo,
+  workspace: WorkspaceDemo,
+  ask: () => <ProductPreview view="ask" />,
+  evidence: EvidenceDemo,
+  memory: () => <ProductPreview view="memory" />,
+  connections: ConnectionDemo,
+  sources: SourcesDemo,
+  projects: ProjectDemo,
+  setup: SetupDemo,
+  privacy: ProcessingDemo,
+  sync: SyncExample,
+  retention: RetentionDemo,
+  settings: AppearanceDemo,
+} satisfies Record<FeatureId, React.ComponentType>;
 
 export function ProductTour() {
-  const [step, setStep] = useState(0);
-  const id = useId();
-  const refs = useRef<(HTMLButtonElement | null)[]>([]);
-  const current = FEATURE_CATALOG[step];
-  const demo = DEMOS[current.id];
-  const last = step === FEATURE_CATALOG.length - 1;
+  const [chapter, setChapter] = useState<FeatureId>("capture");
+  const tour = useRef<HTMLDivElement>(null);
+  const picker = useRef<HTMLSelectElement>(null);
+  const index = FEATURES.findIndex(({ id }) => id === chapter);
+  const current = FEATURES[index];
+  const stage = STAGES.find(({ label }) => label === current.stage)!;
+  const preview = previewLabel(current);
+  const Demo = demos[chapter];
 
-  const go = (next: number) => {
-    const index = Math.max(0, Math.min(FEATURE_CATALOG.length - 1, next));
-    setStep(index);
-    refs.current[index]?.focus();
-  };
+  useEffect(() => {
+    function readHash() {
+      const match = FEATURES.find(({ id }) => id === location.hash.slice(1));
+      setChapter(match?.id ?? "capture");
+      // Every chapter has a permanent option, including those outside the active stage.
+      if (match) tour.current?.scrollIntoView({ behavior: "instant" });
+    }
+    readHash();
+    window.addEventListener("hashchange", readHash);
+    return () => window.removeEventListener("hashchange", readHash);
+  }, []);
+
+  function choose(id: FeatureId) {
+    setChapter(id);
+    window.history.replaceState(null, "", `#${id}`);
+  }
+
+  function step(delta: number) {
+    choose(FEATURES[index + delta].id);
+    // Crossing a section replaces the visible chapter tabs.
+    requestAnimationFrame(() => {
+      const target = picker.current?.offsetWidth
+        ? picker.current
+        : tour.current?.querySelector<HTMLButtonElement>(':scope > [role="tablist"] [aria-selected="true"]');
+      target?.focus({ preventScroll: true });
+      tour.current?.scrollIntoView({ block: "start" });
+    });
+  }
 
   return (
-    <div className="product-tour">
-      <p className="product-tour-progress">
-        Step {step + 1} of {FEATURE_CATALOG.length}
-      </p>
-      <div
-        className="product-tour-steps"
-        role="tablist"
-        aria-label="Product tour chapters"
-        onKeyDown={(e) => {
-          if (e.key === "ArrowRight") {
-            e.preventDefault();
-            go(step + 1);
-          } else if (e.key === "ArrowLeft") {
-            e.preventDefault();
-            go(step - 1);
-          } else if (e.key === "Home") {
-            e.preventDefault();
-            go(0);
-          } else if (e.key === "End") {
-            e.preventDefault();
-            go(FEATURE_CATALOG.length - 1);
-          }
-        }}
-      >
-        {FEATURE_CATALOG.map((chapter, i) => (
+    <div className="tour wrap" ref={tour}>
+      <div className="tour-stages" role="group" aria-label="Tour sections">
+        {STAGES.map(({ label, chapters }, i) => (
           <button
-            key={chapter.id}
-            ref={(el) => {
-              refs.current[i] = el;
-            }}
-            id={`${id}-step-${i}`}
-            type="button"
-            role="tab"
-            aria-selected={i === step}
-            aria-controls={`${id}-panel`}
-            tabIndex={i === step ? 0 : -1}
-            onClick={() => setStep(i)}
+            key={label}
+            aria-pressed={label === current.stage}
+            onClick={() => choose(chapters[0].id)}
           >
-            <span>{String(i + 1).padStart(2, "0")}</span>
-            {chapter.title}
+            <span>0{i + 1}</span>{label}
           </button>
         ))}
       </div>
-
-      <div
-        className="product-tour-panel"
-        role="tabpanel"
-        id={`${id}-panel`}
-        aria-labelledby={`${id}-step-${step}`}
-      >
-        <div className="product-tour-copy">
-          <p className="eyebrow">{current.title}</p>
-          <h2>See how this part of TrueMinutes works.</h2>
-          <ul>
-            {current.items.map((item) => (
-              <li key={item.title}>
-                <Check size={14} />
-                <span>
-                  <strong>{item.title}.</strong> {item.body}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className="product-tour-demo">
-          {demo.overlay && <MeetingChromeDemo />}
-          {demo.preview && (
-            <div className="product-frame">
-              <ProductPreview view={demo.preview} interactive />
-            </div>
-          )}
-          {demo.ask && <AskDemo />}
-          {demo.sync && <GoogleSyncDemo />}
-        </div>
-      </div>
-
-      <div className="product-tour-nav">
-        <button
-          type="button"
-          className="product-tour-nav-btn"
-          onClick={() => go(step - 1)}
-          disabled={step === 0}
+      <label className="tour-picker">
+        <current.icon size={18} />
+        <select
+          ref={picker}
+          aria-label="Choose a product tour chapter"
+          value={chapter}
+          onChange={(event) => choose(event.currentTarget.value as FeatureId)}
         >
-          <ArrowLeft size={15} /> Previous
-        </button>
-        {last ? (
-          <DownloadButton />
-        ) : (
-          <button
-            type="button"
-            className="product-tour-nav-btn is-next"
-            onClick={() => go(step + 1)}
-          >
-            Next <ArrowRight size={15} />
-          </button>
-        )}
-      </div>
+          {STAGES.map(({ label, chapters }) => (
+            <optgroup label={label} key={label}>
+              {chapters.map((feature) => (
+                <option id={feature.id} key={feature.id} value={feature.id}>
+                  {feature.label}{previewLabel(feature) && " · Preview"}
+                </option>
+              ))}
+            </optgroup>
+          ))}
+        </select>
+        <ChevronDown size={18} />
+      </label>
+      <Tabs<FeatureId> label={`${current.stage} chapters`} options={stage.chapters} value={chapter} onChange={choose}>
+        <div key={chapter} className="tour-stop scene-change">
+          <div className="tour-copy">
+            <p className="eyebrow">{current.stage} · {index + 1} of {FEATURES.length}</p>
+            {preview && <p className="preview-label">{preview}</p>}
+            <h2>{current.title}</h2>
+            <p className="lede">{current.body}</p>
+            <p className="tour-hint"><MousePointerClick size={18} />{current.tryIt}</p>
+            <details className="tour-details">
+              <summary>How it works on Mac <ChevronDown size={15} /></summary>
+              <ul>{current.details.map((detail) => <li key={detail}>{detail}</li>)}</ul>
+              <Link href={`/features#${chapter}`} className="text-link">Full feature guide <ArrowUpRight size={14} /></Link>
+            </details>
+          </div>
+          <div className="tour-demo"><Demo /></div>
+          <div className="tour-controls">
+            <button
+              className="button button-secondary button-small"
+              aria-label="Previous chapter"
+              disabled={index === 0}
+              onClick={() => step(-1)}
+            >
+              <ArrowLeft size={17} />
+            </button>
+            {index + 1 === FEATURES.length ? <DownloadButton /> : (
+              <button className="button button-primary button-small" onClick={() => step(1)}>
+                Next: {FEATURES[index + 1].label} <ArrowRight size={15} />
+              </button>
+            )}
+          </div>
+        </div>
+      </Tabs>
     </div>
   );
 }

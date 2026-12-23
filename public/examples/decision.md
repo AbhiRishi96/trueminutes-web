@@ -1,9 +1,9 @@
 # TrueMinutes — fictional example
 
-## What did we decide about pricing?
+## Why did we move the pricing test?
 
-The team moved the pricing experiment to the next sprint. The pipeline review takes priority for this launch.
+The team wants to see whether the new onboarding flow improves sign-ups on its own. Onboarding goes live Friday. The pricing test moves to next sprint.
 
-Source: Product sync — design review (11:40)
+Sources: Design review (07:30), Weekly product sync (18:26), Launch planning (06:10)
 
 This is sample website content, not a real meeting or live AI response.

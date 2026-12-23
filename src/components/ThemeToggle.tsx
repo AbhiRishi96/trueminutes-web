@@ -1,38 +1,27 @@
 "use client";
 
 import { Moon, Sun } from "lucide-react";
-import { useEffect, useState } from "react";
-
-type Theme = "dark" | "light";
 
 export function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme>("dark");
-
-  useEffect(() => {
-    const saved = window.localStorage.getItem("trueminutes-theme");
-    const next: Theme = saved === "light" ? "light" : "dark";
-    setTheme(next);
-    document.documentElement.dataset.theme = next;
-    document.documentElement.style.colorScheme = next;
-  }, []);
-
   function toggle() {
-    const next: Theme = theme === "dark" ? "light" : "dark";
-    setTheme(next);
-    document.documentElement.dataset.theme = next;
-    document.documentElement.style.colorScheme = next;
-    window.localStorage.setItem("trueminutes-theme", next);
+    const root = document.documentElement;
+    const next = root.dataset.theme === "light" ? "dark" : "light";
+    root.dataset.theme = next;
+    try {
+      window.localStorage.setItem("trueminutes-theme", next);
+    } catch {
+      // The theme still works for this visit if storage is blocked.
+    }
   }
 
   return (
-    <button
-      type="button"
-      onClick={toggle}
-      className="theme-toggle"
-      aria-label={`Switch to ${theme === "dark" ? "bright" : "dark"} mode`}
-      title={`Switch to ${theme === "dark" ? "bright" : "dark"} mode`}
-    >
-      {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
+    <button type="button" onClick={toggle} className="theme-toggle">
+      <span className="switch-light" title="Switch to light mode">
+        <Sun size={18} /><span className="sr-only">Switch to light mode</span>
+      </span>
+      <span className="switch-dark" title="Switch to dark mode">
+        <Moon size={18} /><span className="sr-only">Switch to dark mode</span>
+      </span>
     </button>
   );
 }

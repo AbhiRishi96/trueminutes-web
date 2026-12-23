@@ -1,0 +1,8 @@
+{
+  "Google Meet": "ProviderGoogleMeet",
+  "Microsoft Teams": "ProviderTeams",
+  "Zoom": "ProviderZoom",
+  "Slack": "ProviderSlack",
+  "Webex": "ProviderWebex",
+  "Discord": "ProviderDiscord"
+}

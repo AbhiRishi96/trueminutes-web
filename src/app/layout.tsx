@@ -1,32 +1,32 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
+import { Geist, Instrument_Serif } from "next/font/google";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { SITE } from "@/lib/site";
 import "./globals.css";
 
-const jakarta = Plus_Jakarta_Sans({
+const geist = Geist({
   subsets: ["latin"],
-  variable: "--font-jakarta",
+  variable: "--font-geist",
   display: "swap",
-  weight: ["400", "500", "600", "700"],
 });
 
-const mono = JetBrains_Mono({
+const serif = Instrument_Serif({
   subsets: ["latin"],
-  variable: "--font-code",
+  variable: "--font-instrument",
   display: "swap",
-  weight: ["400", "500"],
+  style: "italic",
+  weight: "400",
 });
 
 export const viewport: Viewport = {
-  themeColor: "#f5f5f7",
-  colorScheme: "light dark",
+  themeColor: "#07080d",
+  colorScheme: "dark light",
 };
 
 export const metadata: Metadata = {
   title: {
-    default: `${SITE.name} — Meeting notes without the bot`,
+    default: `${SITE.name} — Private AI meeting notes for Mac`,
     template: `%s · ${SITE.name}`,
   },
   description: SITE.description,
@@ -41,8 +41,10 @@ export const metadata: Metadata = {
     "Zoom",
     "Microsoft Teams",
     "Webex",
-    "Slack Calls",
+    "Slack Huddles",
     "local AI",
+    "meeting memory",
+    "OneDrive sync",
     "Google Drive sync",
     "Google Calendar",
   ],
@@ -58,7 +60,7 @@ export const metadata: Metadata = {
         url: "/brand/social-card.png",
         width: 1200,
         height: 630,
-        alt: "TrueMinutes — Be in the meeting. Keep every next step.",
+        alt: `${SITE.name} — ${SITE.tagline}`,
       },
     ],
   },
@@ -101,13 +103,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${jakarta.variable} ${mono.variable}`}>
-      <body className="relative flex min-h-screen flex-col font-sans">
+    <html lang="en" className={`${geist.variable} ${serif.variable}`} suppressHydrationWarning>
+      <body>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(localStorage.getItem("trueminutes-theme")==="light")document.documentElement.dataset.theme="light"}catch{}`,
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <div className="site-atmosphere" aria-hidden />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-white focus:px-3 focus:py-2 focus:text-sm focus:font-medium focus:text-black"

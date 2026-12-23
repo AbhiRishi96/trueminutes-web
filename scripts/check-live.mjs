@@ -75,7 +75,7 @@ for (const route of routes) {
       ?.includes("frame-ancestors 'none'"),
   );
   for (const match of html.matchAll(
-    /(?:src|href)="([^"#]+\.(?:css|js|png|woff2))"/g,
+    /(?:src|href)="([^"#]+\.(?:css|js|png|webp|svg|woff2))"/g,
   )) {
     if (match[1].startsWith("/")) assets.add(match[1]);
   }

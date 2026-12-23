@@ -48,9 +48,9 @@ const typedRelease = release as ReleaseMetadata;
 
 export const SITE = {
   name: "TrueMinutes",
-  tagline: "Be in the meeting. Keep every next step.",
+  tagline: "Meetings, remembered.",
   description:
-    "Bot-free meeting transcription and notes for macOS. Turn conversations into summaries, decisions, action items, and searchable meeting memory on your Mac — never joins as a participant. Local-first, with optional encrypted Google Drive sync.",
+    "Private AI meeting notes for Mac. Transcribe calls without a bot, find decisions and action items, and ask questions across meetings with links to the original words.",
   url: parsedUrl.origin,
   version: typedRelease.version,
   release: typedRelease,
@@ -66,7 +66,7 @@ export const SITE = {
   email: "abhirai1196@gmail.com",
 
   dmg: typedRelease.downloadUrl,
-  platforms: [
+  detectedPlatforms: [
     "Google Meet",
     "Zoom Workplace",
     "Microsoft Teams",
@@ -74,6 +74,20 @@ export const SITE = {
     "Slack Huddles",
   ] as const,
 } as const;
+
+// Feature availability follows the verified public DMG, never the local app checkout.
+export const LIBRARY_UPDATE = "0.9.14";
+export function isPreview(version: string) {
+  return SITE.version.localeCompare(version, "en", { numeric: true }) < 0;
+}
+
+// Show a publisher's caution without treating release prose as verification.
+const launchCaution = typedRelease.changelog?.find((line) =>
+  /(?:no|without) Apple notarization|not Apple[- ]notarized/i.test(line),
+);
+export const upgradeCaution = typedRelease.changelog?.find((line) =>
+  /back up your library before updating/i.test(line),
+);
 
 export const INSTALL =
   typedRelease.notarized === false
@@ -90,15 +104,15 @@ export const INSTALL =
         }
       : {
           link: "Review this release's install notes",
-          title: "First launch: review this release's instructions",
-          description: `Signing and notarization status has not been verified by this website for version ${typedRelease.version}. Review its official release notes and the instructions in the DMG. If macOS blocks the app, consult your IT team or the release maintainer before opening it.`,
+          title: launchCaution ? "First launch: a note from the publisher" : "Before you open the app",
+          description: `${launchCaution ? `“${launchCaution}” ` : ""}This site has not independently verified signing or notarization for v${typedRelease.version}. Review the official release notes and DMG instructions. If macOS blocks the app, consult your IT team or the release maintainer before opening it.`,
         };
 
 /** Primary chrome links — Download stays a CTA (nav button / dedicated page), not a text item. */
 export const NAV_LINKS = [
   { href: "/features", label: "Features" },
-  { href: "/tour", label: "Tour" },
+  { href: "/tour", label: "Product tour" },
   { href: "/privacy", label: "Privacy" },
-  { href: "/docs", label: "Getting started" },
+  { href: "/docs", label: "Docs" },
   { href: "/faq", label: "FAQ" },
 ] as const;

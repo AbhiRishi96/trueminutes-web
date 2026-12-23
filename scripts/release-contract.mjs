@@ -125,7 +125,8 @@ export function releaseMetadata(release, { includeHistory = false } = {}) {
     signing: "unknown",
     notarized: null,
   };
-  const changelog = parseChangelog(release.body);
+  // Longer releases put installation and migration cautions after the feature list.
+  const changelog = parseChangelog(release.body, { limit: 24 });
   const metadata = {
     schema: 2,
     repository: RELEASES_REPO,

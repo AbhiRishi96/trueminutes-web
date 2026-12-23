@@ -33,9 +33,12 @@ Do not run `next build` and `next dev` simultaneously: both use `.next/`. Produc
 ## Product content
 
 - Release metadata: generated `public/release.json`, consumed by `src/lib/site.ts`. Every build fetches the latest stable official GitHub release, verifies the DMG's size and SHA-256, and stores release notes plus a short recent changelog history for the download page. No manual version or DMG bump is needed.
-- Product preview: `ProductDemo` / `ProductPreview`, with fictional data from `src/lib/mock-data.ts`.
+- The searchable guide and grouped tour share `src/lib/features.ts`. Give a chapter a `version` when the local app is ahead of the public installer. The preview label follows the synced release. Each ID needs a demo in `src/components/ProductTour.tsx`; the static check verifies deep links and chapter order.
+- Meeting badges: `node scripts/sync-provider-icons.mjs ../TrueMinutes` copies the six PNGs listed in `src/lib/providers.json` from the local Mac repo’s `main` without switching branches. Keep `public/brand/providers/` with the site so builds need no app checkout. Badges label recordings; `SITE.detectedPlatforms` separately describes call detection.
+- Product preview: `ProductDemo` / `ProductPreview`, with fictional data from `src/lib/mock-data.ts`. Playback uses an installed English speech voice when available, otherwise captions. The site never requests microphone access.
+- Sample portraits: locally resized [Pexels](https://www.pexels.com/license/) photos 774909, 2379004, 1239291, and 220453. They illustrate fictional participants, not customer endorsements.
 - Ask sample downloads: `public/examples/`; update these alongside the sample answers.
-- Social image: `public/brand/social-card.png`. Regenerate with `node scripts/generate-social.mjs`.
+- Artwork: `node scripts/generate-ribbon.mjs` renders `public/brand/ribbon.webp`. Then `node scripts/generate-social.mjs` combines it with the app icon and Google Fonts to regenerate `public/brand/social-card.png`. Both images are checked in, not generated on each build.
 - Audit, sources, and remaining owner decisions: `docs/website-audit.md`.
 
 Original `public/screenshots/` assets contain personal meeting data. Keep them local; never upload them manually. They are excluded from every production build.

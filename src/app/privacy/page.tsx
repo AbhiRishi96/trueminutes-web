@@ -22,31 +22,31 @@ const FLOWS = [
   {
     icon: HardDrive,
     title: "On your Mac",
-    body: "Audio, transcripts, summaries, and Ask conversations are stored locally. WhisperKit and local summary models can process your meetings without sending content to a cloud AI provider.",
+    body: "Your Mac stores meeting audio, transcripts, summaries, and Ask conversations. Local models can process them without sending content to a cloud AI provider.",
     items: [
-      "Cloud AI is optional",
-      "Configurable audio retention",
+      "No account needed for local use",
+      "Choose how long to keep audio",
       "Local files are protected by your Mac’s security",
     ],
   },
   {
     icon: Cloud,
     title: "Optional encrypted sync",
-    body: "Enable Google Drive sync to move meeting data between your Macs. Notes, transcripts, summaries, Ask chats, folders, and rules are encrypted on your Mac before upload to Drive’s private app data folder.",
+    body: "Choose Google Drive or OneDrive. Your Mac encrypts notes, transcripts, summaries, Ask chats, folders, and rules before sending them to the provider’s app folder.",
     items: [
-      "Disabled until you enable it",
-      "Meeting audio is excluded",
-      "Disconnecting stops future sync; it does not erase stored data",
+      "Off by default, one provider at a time",
+      "No meeting audio or original import files",
+      "Imported text and source references can sync",
     ],
   },
   {
     icon: KeyRound,
-    title: "Optional Google connections",
-    body: "Calendar and Drive sign-in use a separate OAuth service. It exchanges authorization codes and refresh tokens, but does not receive meeting audio, transcripts, or summaries.",
+    title: "Optional connections",
+    body: "Apple Calendar, Google Calendar, and Outlook supply event details and join links when connected. Calendar access and cloud storage are separate choices.",
     items: [
-      "Connected credentials are saved in macOS Keychain",
-      "Token plaintext is handled transiently by the sign-in service",
-      "Short-lived encrypted handoff results may remain in managed backups",
+      "Calendar access can be skipped",
+      "Sign-in credentials use macOS Keychain",
+      "Export to Slack or Notion only when configured",
     ],
   },
 ];
@@ -55,8 +55,8 @@ export default function PrivacyPage() {
     <>
       <PageHero
         eyebrow="PRIVACY, IN PLAIN LANGUAGE"
-        title="Know where your meeting data goes."
-        description="Local-first is the default. Cloud processing and sync are separate choices, with clear boundaries."
+        title={<>Your meetings, <em>your choice.</em></>}
+        description="Start locally. Here’s what stays on your Mac and what changes when you connect another service."
       />
       <div className="mx-auto max-w-5xl px-5 pb-20">
         <div className="benefit-grid">
@@ -95,27 +95,47 @@ export default function PrivacyPage() {
               You control recording and processing
             </h2>
             <p className="mt-5 text-sm leading-7 text-muted">
-              TrueMinutes never joins as a meeting participant. Recording
+              TrueMinutes never joins as a meeting participant. Online recording
               requires verified joined-call controls and your Start decision or
               an explicitly enabled recurring-series rule. A calendar event,
-              URL, or window title alone does not start capture.
+              URL, or window title alone does not start capture. In-person
+              recording uses the microphone and requires a manual start and stop.
             </p>
             <p className="mt-4 text-sm leading-7 text-muted">
-              The microphone follows verified meeting mute state by default.
-              When that state is muted, unknown, or stale, microphone capture
-              stays off. You can review recording controls and model choices in
-              Settings.
+              On calls, the microphone follows verified meeting mute state by default.
+              If the mute control can’t be read and digital meeting audio stays
+              silent, TrueMinutes can turn on the room mic. A verified mute or
+              manually pausing the mic prevents this fallback. Check the mic
+              indicator and any overrides on the recording control.
+              Experimental voice profiles can suggest names locally.
+              Only save a speaker’s voice profile with their permission.
+            </p>
+          </section>
+          <section id="memory" className="border-t border-border pt-10">
+            <h2 className="text-xl font-medium">What Memory keeps</h2>
+            <p className="mt-4 text-sm leading-7 text-muted">
+              TrueMinutes Memory is off by default. In Settings → Integrations,
+              choose which recorded transcripts, imported transcripts, and personal
+              notes to include. Your Mac builds a history of events, supporting
+              quotes, and connections. Pausing or turning off Memory keeps that history.
+            </p>
+            <p className="mt-4 text-sm leading-7 text-muted">
+              If encrypted sync is on, events, quotes, connections, and your reviews
+              can travel between Macs. Deleting Memory also syncs those deletions;
+              large changes may pause for review. Your meetings, notes, transcripts,
+              and summaries are preserved.
             </p>
           </section>
           <section className="border-t border-border pt-10">
             <h2 className="text-xl font-medium">When you choose cloud AI</h2>
             <p className="mt-4 text-sm leading-7 text-muted">
-              Cloud transcription sends audio to the selected provider. Cloud
+              Cloud transcription sends audio to the selected provider after recording. Cloud
               summaries and Ask send the text or context needed for the
               requested processing. Provider terms and retention policies apply.
-              Cloud AI is separate from encrypted Drive sync; sync does not
+              Cloud AI is separate from encrypted library sync; sync does not
               upload audio.
             </p>
+            <Link className="text-link mt-4" href="/tour#privacy">Compare processing options <ArrowRight size={14} /></Link>
           </section>
           <section className="border-t border-border pt-10">
             <h2 className="text-xl font-medium">Important boundaries</h2>
@@ -134,6 +154,25 @@ export default function PrivacyPage() {
                 </strong>{" "}
                 Audio files and the meeting database rely on your Mac’s access
                 controls. Use FileVault and a secure user account.
+              </li>
+              <li>
+                <strong className="font-medium text-text">
+                  Audio and notes have different lifetimes.
+                </strong>{" "}
+                New installations default to 24 hours of audio retention.
+                Check Settings → Privacy to see your current choice, extend
+                it, or keep recordings indefinitely. Automatic cleanup does
+                not erase transcripts, notes, or summaries. Manually recycled
+                audio has a separate 30-day restore window.
+              </li>
+              <li>
+                <strong className="font-medium text-text">
+                  Google sign-in uses a separate OAuth service.
+                </strong>{" "}
+                It handles authorization codes and refresh tokens in plaintext
+                during the exchange. Short-lived encrypted handoffs may remain
+                in managed backups. This service does not receive meeting audio,
+                transcripts, or summaries.
               </li>
               <li>
                 <strong className="font-medium text-text">
@@ -157,8 +196,10 @@ export default function PrivacyPage() {
             <p className="mt-4 text-sm leading-7 text-muted">
               This marketing site has no accounts, meeting uploads, advertising
               trackers, or analytics scripts. The interactive examples use
-              fictional data and prewritten answers. Hosting and external
-              downloads still involve requests to Cloudflare and GitHub.
+              fictional data and prewritten answers. Playback uses local
+              narration when available and captions otherwise. Sample notes
+              reset when you leave. The site saves your theme choice in this
+              browser. Hosting and downloads involve Cloudflare and GitHub.
             </p>
             <p className="mt-5 text-sm leading-7 text-muted">
               This page explains the product’s data flow. It does not replace

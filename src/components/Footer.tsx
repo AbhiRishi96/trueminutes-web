@@ -6,27 +6,18 @@ import { NAV_LINKS, SITE } from "@/lib/site";
 export function Footer() {
   return (
     <footer className="mt-auto border-t border-border">
-      <div className="mx-auto flex max-w-6xl flex-col gap-12 px-5 py-14 sm:flex-row sm:justify-between">
+      <div className="wrap flex flex-col gap-12 py-14 md:flex-row md:justify-between">
         <div>
-          <div className="mb-3 flex items-center gap-2.5">
-            <Image
-              src="/brand/app-icon.png"
-              alt=""
-              width={28}
-              height={28}
-              className="rounded-[5px]"
-            />
-            <span className="text-[15px] font-semibold text-text">
-              {SITE.name}
-            </span>
-          </div>
-          <p className="max-w-[260px] text-[13px] leading-relaxed text-dim">
-            A meeting memory you own. Notes, decisions, and next steps, on your
-            Mac.
+          <Link className="wordmark mb-3" href="/">
+            <Image src="/brand/app-icon.png" alt="" width={42} height={42} />
+            {SITE.name}
+          </Link>
+          <p className="max-w-[240px] text-sm leading-relaxed text-dim">
+            Private AI meeting notes for Mac. No meeting bot required.
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-14 text-[13px]">
+        <div className="flex flex-wrap gap-9 text-sm lg:gap-20">
           <div>
             <p className="mb-3 text-[11px] font-medium tracking-[0.06em] text-dim uppercase">
               Product
@@ -97,7 +88,7 @@ export function Footer() {
       </div>
 
       <div className="border-t border-border">
-        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-5 text-[11px] text-dim sm:flex-row sm:items-center sm:justify-between">
+        <div className="wrap flex flex-col gap-2 py-5 text-xs text-dim sm:flex-row sm:items-center sm:justify-between">
           <span>
             © {new Date().getFullYear()} {SITE.name}
           </span>

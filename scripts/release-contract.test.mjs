@@ -46,6 +46,20 @@ test("changelog bullets are parsed from GitHub release bodies", () => {
   ]);
 });
 
+test("the current release keeps the setup cautions after a long feature list", () => {
+  const release = fixture("0.9.14");
+  release.body = [
+    ...Array.from({ length: 13 }, (_, i) => `- Feature ${i + 1}`),
+    "### Before updating",
+    "- Back up your library before updating.",
+    "- Signed internally and distributed without Apple notarization.",
+  ].join("\n");
+  const metadata = releaseMetadata(release);
+  assert.match(metadata.changelog.at(-2), /Back up your library/);
+  assert.match(metadata.changelog.at(-1), /without Apple notarization/);
+  assert.equal(metadata.notarized, null, "Publisher notes are not signing evidence");
+});
+
 test("replacement builds change identity even when version is unchanged", () => {
   const first = fixture();
   const second = structuredClone(first);

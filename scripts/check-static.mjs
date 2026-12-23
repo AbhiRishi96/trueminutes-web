@@ -54,11 +54,49 @@ for (const page of pages) {
 }
 const home = await readFile(join(root, "index.html"), "utf8");
 assert.match(home, /"@type":"SoftwareApplication"/);
+assert.ok(home.includes('href="/tour/"'), "Homepage offers the interactive tour");
+assert.ok(home.includes('href="/download/"'), "Homepage offers the Mac download");
+const providers = JSON.parse(await readFile("src/lib/providers.json", "utf8"));
+for (const name of ["Google Meet", "Microsoft Teams", "Zoom", "Slack", "Webex", "Discord"]) {
+  const file = `/brand/providers/${providers[name]}.png`;
+  assert.ok(home.includes(`src="${file}"`), `Homepage shows ${name}`);
+  assert.ok(home.includes(`?platform=${encodeURIComponent(name)}#identity`), `${name} badge opens the tour`);
+  const image = await readFile(join(root, file));
+  assert.equal(image.toString("ascii", 1, 4), "PNG", `${name} logo is a PNG`);
+  assert.ok(image.readUInt32BE(16) >= 128 && image.readUInt32BE(20) >= 128, `${name} logo resolution`);
+}
+const tour = await readFile(join(root, "tour/index.html"), "utf8");
+const guide = await readFile(join(root, "features/index.html"), "utf8");
+const chapters = Array.from(tour.matchAll(/<option [^>]*id="([^"]+)"/g), ([, id]) => id);
+assert.equal(new Set(chapters).size, chapters.length, "Unique tour chapter links");
+assert.deepEqual(
+  Array.from(guide.matchAll(/<section [^>]*id="([^"]+)" class="feature-group"/g), ([, id]) => id),
+  chapters,
+  "Feature guide and tour cover the same chapters in the same order",
+);
+for (const id of chapters) {
+  assert.ok(guide.includes(`href="/tour/#${id}"`), `Guide links to ${id}`);
+}
+for (const [version, ids] of [
+  ["0.9.13", ["evidence", "sources"]],
+  ["0.9.14", ["browser", "groups", "identity", "series"]],
+]) {
+  const expected = release.version.localeCompare(version, "en", { numeric: true }) < 0;
+  for (const id of ids) {
+    assert.ok(chapters.includes(id), `Tour includes ${id}`);
+    const section = guide.split(`<section id="${id}"`)[1].split("<h2")[0];
+    const option = tour.split(`<option id="${id}"`)[1].split("</option>")[0];
+    assert.equal(section.includes(`Preview · Not in the v${release.version} download`), expected, `${id} guide availability`);
+    assert.equal(option.includes("Preview"), expected, `${id} tour availability`);
+  }
+}
 for (const file of [
   "404.html",
   "robots.txt",
   "sitemap.xml",
   "_headers",
+  "brand/app-icon.png",
+  "brand/ribbon.webp",
   "brand/social-card.png",
   "examples/owners.md",
   "examples/decision.md",
@@ -100,5 +138,5 @@ const sitemap = await readFile(join(root, "sitemap.xml"), "utf8");
 for (const page of pages)
   assert.ok(sitemap.includes(`${origin}/${page ? `${page}/` : ""}`));
 console.log(
-  `PASS: ${pages.length} pages, ${links} internal links/assets, metadata, anchors, sitemap, examples, 404, and privacy boundary.`,
+  `PASS: ${pages.length} pages, ${chapters.length} chapters, release labels, provider logos, ${links} links/assets, metadata, sitemap, examples, 404, and privacy boundary.`,
 );

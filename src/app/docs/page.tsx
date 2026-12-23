@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { PageHero } from "@/components/Section";
-import { SITE } from "@/lib/site";
+import { isPreview, LIBRARY_UPDATE, SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Getting started",
@@ -32,7 +32,8 @@ const SECTIONS = [
             if macOS blocks it.
           </li>
           <li>
-            Follow guided setup to grant permissions and prepare local models.
+            Start locally without an account, or sign in with Google or
+            Microsoft if you want sync. Follow setup to prepare local models.
             Initial model downloads need internet and can take time depending on
             your connection.
           </li>
@@ -62,13 +63,14 @@ const SECTIONS = [
           </li>
           <li>
             <strong>Microphone:</strong> enables your local voice track. By
-            default it follows verified meeting mute state; unknown or stale
-            state leaves the mic off.
+            default it follows verified mute controls. If they can’t be read
+            and meeting audio stays silent, room mic capture can start. Pause
+            the mic on the recording control to prevent this fallback.
           </li>
           <li>
-            <strong>Calendar (optional):</strong> shows meeting opportunities.
-            Connect Google Calendar from Settings if you want upcoming events
-            and join links.
+            <strong>Calendar (optional):</strong> connect Apple Calendar,
+            Google Calendar, or Outlook to see upcoming meetings and join
+            links. You can use a different account from the one you use for sync.
           </li>
         </ul>
         <p>
@@ -89,8 +91,8 @@ const SECTIONS = [
           policy.
         </li>
         <li>
-          Join the call and wait for TrueMinutes to recognize joined-call
-          controls.
+          Join the call and wait for TrueMinutes to recognize its controls.
+          If the prompt disappears, open the menu bar with ⇧⌘K.
         </li>
         <li>
           Choose Transcribe on the join island, or open the menu for series
@@ -98,18 +100,86 @@ const SECTIONS = [
           audio scope for that session.
         </li>
         <li>
-          Check the floating recording pill. Adjust mic include/off or Stop
-          whenever needed.
+          Use the floating recording control to see audio levels and check
+          whether your microphone is included. Drag it to another display if needed.
         </li>
         <li>
           Leave the meeting or choose Stop. Transcription and summary generation
           continue in the background; check the meeting’s status in the library.
         </li>
         <li>
-          Open the ready meeting, review its summary and transcript, then copy
-          or export what you need.
+          Open the ready meeting. Check the summary, decisions, and owners
+          against the transcript, then copy or export what you need.
+          For an in-person meeting, start from Home or the menu bar and stop
+          recording yourself when the conversation ends.
         </li>
       </ol>
+    ),
+  },
+  {
+    id: "transcripts",
+    title: "Transcripts & imports",
+    body: (
+      <>
+        <p>
+          Correct a speaker label for one line or a group, and check which
+          lines will change before a merge. Save a spelling in your Personal
+          Dictionary to reuse it. Only save an experimental local voice profile
+          with the speaker’s permission. <Link href="/tour#corrections">Try a correction.</Link>
+        </p>
+        <p>
+          To bring in an existing transcript, paste text or choose a TXT,
+          Markdown, SRT, VTT, DOCX, or PDF file up to 20 MiB. PDFs need
+          selectable text. Check the preview and warnings, then choose a
+          recording or create a meeting with the right title and date.
+        </p>
+        <p>
+          Subtitle cues retain their own times. You can remove an import without
+          changing the recording. <Link href="/tour#imports">Try a sample import.</Link>
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "organize",
+    title: "Organize recordings",
+    body: (
+      <>
+        <p>
+          Search with ⌘F, keep a manual folder or let a smart folder collect
+          matching calls. Check the library for transcription or summary errors.
+        </p>
+        <p>
+          {isPreview(LIBRARY_UPDATE) && <strong>Preview, not in v{SITE.version}: </strong>}
+          Group by date, project or series. In Unassigned, open Organize meeting
+          to choose a destination. Leave Apply to the whole series on for past
+          and future meetings, or turn it off to move just one recording.{" "}
+          <Link href="/tour#series">Try organizing a series.</Link>
+        </p>
+      </>
+    ),
+  },
+  {
+    id: "memory",
+    title: "Ask & Memory",
+    body: (
+      <>
+        <p>
+          Open Ask TrueMinutes, choose your meetings, and ask a specific
+          question such as “Who agreed to send the walkthrough?” Open a
+          citation to check the source. You don’t need Memory enabled to use Ask.
+        </p>
+        <ol>
+          <li>For a connected history, open Settings → Integrations → TrueMinutes Memory (Context Graph). It’s off by default.</li>
+          <li>Choose existing and future meetings or future meetings only. Select recorded transcripts, imported transcripts, and personal notes separately.</li>
+          <li>Open Trace History from a decision, task, question, or note. Check suggested connections before accepting them.</li>
+          <li>Use Home for follow-ups or open a calendar briefing before your next call.</li>
+        </ol>
+        <p>
+          You can pause, rebuild, or delete Memory without deleting your
+          meetings. <Link href="/privacy#memory">Learn what syncs between Macs.</Link>
+        </p>
+      </>
     ),
   },
   {
@@ -118,7 +188,7 @@ const SECTIONS = [
     body: (
       <>
         <p>
-          The Mac app includes detection for {SITE.platforms.join(", ")}, using
+          The Mac app includes detection for {SITE.detectedPlatforms.join(", ")}, using
           recognized browser, PWA, and native client call controls. Support
           depends on the exact app version, visible controls, and macOS
           permissions.
@@ -127,13 +197,14 @@ const SECTIONS = [
           A provider name is not a guarantee that every client or layout has
           been validated. If TrueMinutes cannot verify a joined call, it does
           not guess and start recording. Calendar events and open meeting URLs
-          alone are insufficient.
+          alone are insufficient. The <Link href="/tour#identity">platform badges in the tour</Link>{" "}
+          include Discord for labeling recordings. A badge doesn’t mean the app
+          can detect that call in every browser.
         </p>
         <p>
-          Browser capture is application-scoped. The extension scaffold in the
-          app repository does not provide shipped exact-tab audio capture.
-          Windows, Linux, and Intel Mac are not supported installers for this
-          release.
+          Browser capture applies to the selected browser, not a single tab.
+          Mute or close other tabs playing audio. The current installer is for
+          Apple silicon Macs only.
         </p>
       </>
     ),
@@ -144,20 +215,23 @@ const SECTIONS = [
     body: (
       <>
         <p>
-          WhisperKit transcribes on-device. Guided setup prepares local models
-          for summaries and Ask. Let model downloads complete, then check model
+          WhisperKit transcribes on-device. On supported Macs you can add
+          Parakeet v3 for an English accuracy pass after recording. Let model
+          downloads complete, then check transcription and summary model
           readiness in Settings before your first meeting.
         </p>
         <p>
           Once your local models are installed, local processing can work
-          offline. Google Calendar, Drive sync, cloud AI, and external exports
-          need internet access.
+          offline. Connecting online calendars, syncing, using cloud AI, and
+          sending exports to other services require internet access.
         </p>
         <p>
-          Cloud transcription, cloud summaries, and encrypted Drive sync are
-          separate opt-ins. Drive sync encrypts meeting data before upload and
-          excludes audio. See <Link href="/privacy">the privacy model</Link>{" "}
-          before enabling a connection.
+          Cloud transcription, cloud summaries, and encrypted sync are
+          separate choices. For sync, choose Google Drive or OneDrive and
+          use the same account on the next Mac. You can save a recovery key
+          as a backup. Sync excludes audio.
+          Resolve pending changes before switching providers. See{" "}
+          <Link href="/privacy">the privacy guide</Link> before connecting.
         </p>
       </>
     ),
@@ -175,9 +249,9 @@ const SECTIONS = [
         </li>
         <li>
           <strong>Your voice is missing:</strong> check Microphone permission
-          and the meeting’s mute state. The default policy keeps the mic off if
-          that state is unknown. Review any explicit mic override before using
-          it.
+          and the meeting’s mute state. Verify the selected input and the
+          recording control’s mic indicator. If Meet’s mute state is unreadable,
+          check whether Use room mic is appropriate for the room.
         </li>
         <li>
           <strong>Models aren’t ready:</strong> check download progress,
@@ -189,9 +263,10 @@ const SECTIONS = [
           fails and Retry is offered, use it while saved audio is available.
         </li>
         <li>
-          <strong>Google connection needs attention:</strong> review the
-          connection in Settings and reconnect if requested. Keep your local
-          library; do not delete the database as a troubleshooting step.
+          <strong>Sync needs attention:</strong> review your connection in
+          Settings and reconnect if requested. Some organizations restrict
+          OneDrive access. Keep your local library; do not delete it to
+          troubleshoot a connection.
         </li>
       </ul>
     ),
@@ -231,7 +306,7 @@ export default function DocsPage() {
     <>
       <PageHero
         eyebrow="GETTING STARTED"
-        title="Your first meeting, step by step."
+        title={<>Your first meeting, <em>step by step.</em></>}
         description="Install the app, prepare your local models, and understand what each permission does."
       />
       <div className="mx-auto grid max-w-5xl gap-10 px-5 pb-20 lg:grid-cols-[210px_1fr]">
